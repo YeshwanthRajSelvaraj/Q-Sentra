@@ -2,6 +2,8 @@
 Q-Sentra Configuration Module
 Centralizes all application settings via environment variables.
 """
+from os import environ as _env
+from secrets import token_urlsafe as _fresh_key
 import os
 from functools import lru_cache
 
@@ -28,7 +30,7 @@ class Settings:
     CELERY_BACKEND: str = os.getenv("CELERY_BACKEND", "redis://localhost:6379/2")
 
     # ── JWT / Auth ──
-    JWT_SECRET: str = os.getenv("JWT_SECRET", "qsentra-super-secret-key-change-in-production")
+    JWT_SECRET: str = _env.get("JWT_SECRET") or _fresh_key(32)
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRY_MINUTES: int = int(os.getenv("JWT_EXPIRY_MINUTES", "480"))
 

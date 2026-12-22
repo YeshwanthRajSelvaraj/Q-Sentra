@@ -1,5 +1,19 @@
 # Q-Sentra 🛡️
 
+## Review the web interface
+
+The [React entry point](frontend/src/main.jsx) mounts [App.jsx](frontend/src/App.jsx). Use Node 22 in the frontend directory for a UI-only preview.
+
+```sh
+cd frontend
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Open the URL printed by Vite, normally port 3000. [The proxy configuration](frontend/vite.config.js) points to port 8000. The frontend does not start a Python service. Both [api/main.py](api/main.py) and [backend/main.py](backend/main.py) define applications, so check which entry point your deployment selects. The checked-in mock data is illustrative. A screen populated by fixtures does not establish a live integration.
+
+Use an independent JWT_SECRET for each deployment. Without one, local processes generate ephemeral signing keys and sessions may expire on restart. Never use demo identities outside a disposable environment.
+
 **Quantum-Safe Cryptographic Asset Management Platform**
 
 Q-Sentra is a specialized cybersecurity platform built for enterprise environments (developed initially for Punjab National Bank operations out of a Hackathon scope). It is designed to proactively discover, analyze, and remediate systemic cryptographic vulnerabilities. It specifically focuses on managing the transition to **Post-Quantum Cryptography** (PQC) alongside core compliance monitoring frameworks.

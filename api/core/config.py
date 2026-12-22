@@ -1,5 +1,7 @@
 """Q-Sentra Core Configuration."""
 
+from os import environ as _env
+from secrets import token_urlsafe as _fresh_key
 import os
 from typing import List
 from pydantic_settings import BaseSettings
@@ -21,7 +23,7 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://:QS3ntr@R3d1s!@localhost:6379/0"
 
     # JWT
-    JWT_SECRET: str = "QS3ntr@JWT2026SecretKey!"
+    JWT_SECRET: str = _env.get("JWT_SECRET") or _fresh_key(32)
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRATION_MINUTES: int = 480  # 8 hours
 
